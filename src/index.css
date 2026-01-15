@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg-primary: #0f172a;
+    --bg-card: #1e293b;
+    --accent: #667eea;
+    --accent-hover: #5a6fd6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: white;
+    overflow-x: hidden;
+}
+
+#root {
+    height: 100%;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+}
+
+/* Status Pulse Animation */
+@keyframes pulse-online {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 20px rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pulse-offline {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(100, 116, 139, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 15px rgba(100, 116, 139, 0);
+    }
+}
+
+.status-online {
+    animation: pulse-online 2s infinite;
+}
+
+.status-offline {
+    animation: pulse-offline 3s infinite;
+}
+
+/* Button Glow */
+.btn-glow:hover {
+    box-shadow: 0 0 30px -5px currentColor;
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}

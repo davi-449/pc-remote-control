@@ -1,0 +1,24 @@
+# PC Heartbeat Client
+# Envia sinal de vida para o servidor a cada 60 segundos
+
+version: '3.8'
+
+services:
+  heartbeat:
+    image: alpine:latest
+    container_name: pc-heartbeat
+    restart: always
+    environment:
+      - API_URL=https://SEU-APP.netlify.app/.netlify/functions/heartbeat
+      - PC_ID=SEU-PC-ID-DO-NEONDB
+      - SECRET_TOKEN=pc-heartbeat-secret-2024
+    command: >
+      sh -c "apk add --no-cache curl &&  while true; do 
+        echo '[Heartbeat] Enviando sinal de vida...';
+        curl -s -X POST \"$$API_URL\" \
+          -H 'Content-Type: application/json' \
+          -d '{\"id\":\"'$$PC_ID'\", \"token\":\"'$$SECRET_TOKEN'\"}';
+        echo '';
+        echo '[Heartbeat] Aguardando 60s...';
+        sleep 60;
+      done"
